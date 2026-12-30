@@ -1,0 +1,11 @@
+node_modules/
+node_modules_bad/
+dist/
+.DS_Store
+.tmp/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+predictions.csv
