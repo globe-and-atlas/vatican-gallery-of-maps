@@ -4,7 +4,15 @@
 
 How much of Italy can we recover from the towns painted on the Vatican’s walls? This is the data companion to *What shape was Italy on the walls of the Vatican?* It pairs a mark on a photograph with a proposed modern location, then asks how closely the other marks predict it.
 
-[Download the full study as a ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/archive/refs/tags/v1.0.0.zip) · [Download the control CSV](https://raw.githubusercontent.com/globe-and-atlas/vatican-gallery-of-maps/v1.0.0/data/controls.csv) · [Explore the points](data/controls.geojson) · [Read the field guide](DATA.md)
+[Original study data · v1.0.0 ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/archive/refs/tags/v1.0.0.zip) · [Download the control CSV](https://raw.githubusercontent.com/globe-and-atlas/vatican-gallery-of-maps/v1.1.0/data/controls.csv) · [Explore the points](data/controls.geojson) · [Read the field guide](DATA.md)
+
+## Download the georeferenced paintings
+
+[Italy mosaic · 10 MB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/italy-mosaic.tif) · [Source index · 116 kB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/italy-source-ids.tif) · [All 41 GeoTIFFs · 107 MB ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/vatican-gallery-geotiffs-v1.1.0.zip)
+
+[Choose an individual painting](geotiffs/README.md) or [check its credits](geotiffs/sources.csv). The mosaic joins 29 regional paintings. The index identifies the painting behind each visible pixel. Seven separate maps and three perspective details are also available. Elba’s photograph is rights reserved and stays out of the image release.
+
+The GeoTIFFs live in the [v1.1.0 release](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0). GitHub’s automatic source archives contain the measurements, documentation and code. For the images, use the links above.
 
 ## Try it with Arcola
 
@@ -44,6 +52,8 @@ A median miss measures our ability to place a painted feature using the other ma
 Run `python3 analysis/verify.py` with the standard library to check the public files. To refit the regional paintings from the control pairs, follow the [replay instructions](analysis/README.md). No source photographs are required. The [field guide](DATA.md) covers the coastline measurements, exclusion tests, coordinate conventions and limitations.
 
 ## Citation and reuse
+
+Globe & Atlas (2026). *The Vatican Gallery of Maps. Georeferenced paintings and regional mosaic*, [version 1.1.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0). Image adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Include the [image credits and reuse notes](geotiffs/README.md#credit-and-reuse).
 
 Globe & Atlas (2026). *The Vatican Gallery of Maps. Control points and georeferencing tests*, version 1.0.0. [Permanent edition](https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.0.0).
 

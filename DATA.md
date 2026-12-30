@@ -2,6 +2,10 @@
 
 All tables are UTF-8 CSV files with headers. Import `plate` and `mark` as text to preserve leading zeros and lettered checks. Empty numerical cells mean unavailable or inapplicable. Distances are in kilometers unless the column names specify another unit.
 
+## Trace a mosaic pixel
+
+Open the [georeferenced mosaic and its index](geotiffs/README.md) together. The index stores one unsigned byte per cell. Zero means uncovered. Convert a positive value to a two-digit plate number to join to [paintings.csv](data/paintings.csv) or [sources.csv](geotiffs/sources.csv). Use nearest-neighbor resampling for the index. The [raster catalog](geotiffs/catalog.csv) records the grid and how many visible cells each painting contributes. Measurements refer to the original working photographs. Their pixel positions change after warping and cropping.
+
 ## Read a control
 
 The [register](data/controls.csv) contains the points used to place the paintings. The [checks](data/checks.csv) have a separate role. Their marks never trained their respective fits. A check near a related control can still share its location or interpretation. Earlier pilots, repeat photographs, historical joins, alternative identifications and rejected candidates stay out of both tables.
