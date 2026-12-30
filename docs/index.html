@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081d25">
+  <title>Italy, then and now · The Vatican Gallery of Maps · Globe &amp; Atlas</title>
+  <meta name="description" content="Slide between a mosaic of 29 paintings from the Vatican Gallery of Maps and a modern map of Italy. Select a place to find its source painting.">
+  <link rel="icon" href="./globe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./map.css">
+  <link rel="preload" as="fetch" href="./map.json" crossorigin>
+  <script src="./map.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./globe.svg" width="28" height="28" alt="">Globe &amp; Atlas</div>
+  <nav aria-label="Project"><button id="credits" type="button">Map credits</button>
+  <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps">Study data ↗</a></nav>
+</header>
+<main id="lead">
+  <section class="title" aria-labelledby="title">
+    <p class="eyebrow">The Vatican Gallery of Maps</p>
+    <h1 id="title">Italy, then <em>and now</em></h1>
+    <p class="intro">We fitted 29 paintings from the Vatican’s walls to modern coordinates. Drag the gold divider to compare the painted coastlines with Italy today.</p>
+  </section>
+<figure id="comparison" aria-label="Compare the painted mosaic with a modern map of Italy">
+  <div class="mc-head" hidden>
+    <button type="button" id="mc-painted" title="Show the whole mosaic" aria-label="Show the whole painted mosaic">Painted Italy</button>
+    <button type="button" id="mc-modern" title="Show the whole modern map" aria-label="Show the whole modern map">Modern Italy</button>
+  </div>
+  <div id="mc-stage" tabindex="0" role="group" aria-label="Italy comparison. Select a point on either side to identify the painting." aria-describedby="mc-help mc-keys">
+    <img id="whole" src="./mosaic.webp" fetchpriority="high" alt="A mosaic of 29 regional paintings of Italy and neighboring islands" width="3300" height="3516" draggable="false">
+    <canvas id="mc-map" aria-hidden="true" hidden></canvas>
+    <canvas id="mc-labels" aria-hidden="true" hidden></canvas>
+    <svg id="mc-outline" viewBox="0 0 3300 3516" preserveAspectRatio="none" aria-hidden="true"><path id="mc-edge" fill="none" stroke="#ffda75" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <span id="mc-pin" hidden></span>
+    <div id="mc-divider" tabindex="0" role="slider" aria-label="Share of the map showing the painted mosaic" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46" aria-orientation="horizontal" hidden>
+      <span><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" stroke="currentColor" fill="none" stroke-width="2.1"><path d="M12 6 6 12l6 6m8-12 6 6-6 6"/></svg></span>
+    </div>
+    <div class="mc-tools" hidden>
+      <button type="button" id="mc-minus" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" id="mc-plus" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="mc-fit" aria-label="Reset map and divider" title="Reset map and divider"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke-width="1.8" stroke="currentColor" fill="none"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+    </div>
+  </div>
+  <figcaption>
+    <div id="mc-inspector" hidden>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <span id="mc-intro"><b>Select a place</b> on either side to see which painting it came from.</span>
+        <div id="mc-found" hidden><span id="mc-source"></span><span id="mc-title"></span></div>
+      </div>
+      <a id="mc-open" target="_blank" rel="noopener noreferrer" hidden>View original ↗</a>
+    </div>
+    <p id="mc-status" role="status" hidden>Loading the comparison…</p>
+    <noscript><p>This is the assembled mosaic. Enable JavaScript for the interactive comparison.</p></noscript>
+  </figcaption>
+</figure>
+<section class="explore" aria-label="Explore the mosaic">
+  <div id="places" hidden>
+    <h2 class="eyebrow">Try a place</h2>
+    <button type="button" data-town="Genoa" data-zoom="4.4"><span>Gulf of Genoa</span><span>Liguria</span></button>
+    <button type="button" data-town="Brescello" data-zoom="6"><span>Brescello</span><span>Po Valley</span></button>
+    <button type="button" data-town="Messina" data-zoom="6"><span>Strait of Messina</span><span>Sicily</span></button>
+    <div class="sharebox">
+      <button type="button" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6m-5-1 3-3a4.3 4.3 0 0 1 6 6l-3 3m-2 2-3 3a4.3 4.3 0 0 1-6-6l3-3"/></svg>Copy view link</button>
+      <span id="copied" role="status"></span>
+    </div>
+    <input id="share-url" type="text" aria-label="Link to this view" readonly hidden>
+  </div>
+  <details id="guide">
+    <summary>How to read this map</summary>
+    <p id="mc-help">Choose Painted Italy or Modern Italy for a full view. Use + and − to zoom, drag to pan and use the corner icon to reset. A gold outline traces the selected painting’s visible area. A gap means the mosaic has no image there.</p>
+    <p>In places where two paintings overlap, the mosaic shows one at a time. The study keeps both sets of measurements. The dots mark modern towns.</p>
+    <p>Try <a href="#place=Brescello">Brescello</a>. Two paintings cover the town. The pin falls on Piacenza and Parma, just west of the gold line. Select a point just across the line to see Ferrara.</p>
+    <p id="mc-keys">With the map focused, use the arrow keys to move the pin. Hold Shift for smaller steps. Press Enter to open the source photograph. With the divider focused, use the arrows to change the split.</p>
+  </details>
+</section>
+</main>
+<dialog id="references" aria-labelledby="credit-title">
+  <form method="dialog"><h2 id="credit-title">Map credits</h2><button aria-label="Close credits" autofocus>Close ×</button></form>
+  <div class="credit-copy">
+    <p><b>Globe &amp; Atlas</b> · <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0">The Vatican Gallery of Maps, v1.1.0</a>. We cropped, adjusted and georeferenced the photographs below, then combined the regional views on a common grid. The reconstruction uses 578 control points. Locations between them are estimates.</p>
+    <p>The assembled mosaic is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The source index is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retain the underlying credits when sharing the map. See the <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.1.0/geotiffs#credit-and-reuse">reuse notes</a>, including the territorial caution for Ferrara. Plate numbers refer to this study.</p>
+    <h3>Modern Italy</h3>
+    <p>Coasts, borders, lakes and rivers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Towns from <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Relief adapted from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles on AWS</a>, accessed 30 December 2026, reprojected and resampled for the comparison. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM and GMTED2010, NOAA ETOPO1</a>.</p>
+    <h3>Regional photographs</h3>
+    <p><a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/blob/v1.1.0/geotiffs/sources.csv">Full source register ↗</a></p>
+    <ul id="photos"></ul>
+  </div>
+</dialog>
+</body>
+</html>
