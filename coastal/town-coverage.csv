@@ -1,0 +1,30 @@
+name,geonames_id,lon,lat,screened,plate,role,target_before,target_after,gap_before_km,gap_after_km,painted_before,painted_after
+Albidona,2525756,16.47237,39.92332,True,07,check,0,7,5.588,0.0,7,7
+Amendolara,2525723,16.58293,39.95162,True,07,check,0,0,8.007,1.667,7,7
+Augusta,2525646,15.22121,37.24065,True,35,crop,0,35,4.773,0.0,0,35
+Cagliari,2525473,9.11917,39.23054,True,34,crop,0,34,3.283,0.0,0,34
+Cassano All'Ionio,2525110,16.32738,39.78142,True,07,trial,7,7,0.0,0.0,7,7
+Cerchiara di Calabria,2525027,16.38368,39.85978,True,07,check,7,7,0.0,0.0,7,7
+Cisterna di Latina,3178631,12.82808,41.5908,True,09,check,21,21,0.0,0.0,9,21
+Cori,3178099,12.91121,41.64358,True,09,trial,21,21,0.0,0.0,9,21
+Gaeta,3176438,13.57082,41.21408,True,09,check,9,9,0.0,0.0,0,9
+Maenza,3174309,13.18344,41.52402,True,09,check,21,9,0.0,0.0,21,9
+Maracalagonis,2524208,9.22874,39.28574,True,,coverage,0,34,0.471,0.0,,
+Marsala,2524245,12.4367,37.7992,True,35,crop,0,35,3.333,0.0,0,35
+Monserrato,2524084,9.1444,39.25642,True,,coverage,0,34,1.0,0.0,,
+Petrosino,2523816,12.49964,37.71271,True,,coverage,0,35,0.333,0.0,,
+Procida,3169807,14.01457,40.75636,True,,coverage,9,0,0.0,0.333,,
+Quartucciu,2523666,9.17764,39.25262,True,,coverage,0,34,1.795,0.0,,
+Rocca Imperiale,3169172,16.57822,40.11014,False,07,trial,23,23,0.0,0.0,23,23
+Roccagorga,6535050,13.1551,41.52511,True,09,check,21,9,0.0,0.0,9,9
+Roseto Capo Spulico,2523583,16.60363,39.98643,False,07,check,0,0,4.333,4.333,23,7
+San Felice Circeo,3168393,13.09416,41.23716,True,09,trial,9,9,0.0,0.0,9,9
+Selargius,2523166,9.16323,39.25779,True,,coverage,0,34,1.0,0.0,,
+Sermoneta,3166695,12.98481,41.54919,True,09,check,21,9,0.0,0.0,9,9
+Sezze,3166571,13.06176,41.50032,True,09,check,21,9,0.0,0.0,9,9
+Su Planu,8948804,9.1066,39.25487,True,,coverage,0,34,0.471,0.0,,
+Terracina,3165762,13.24359,41.29174,True,09,trial,9,9,0.0,0.0,9,9
+Trebisacce,2522867,16.5342,39.87128,True,07,trial,0,7,8.199,0.0,7,7
+Verbicaro,2522785,15.9073,39.76076,True,,coverage,0,7,0.333,0.0,,
+Villapiana,2522736,16.45528,39.84573,True,,coverage,0,7,2.357,0.0,,
+Villapiana Lido,9036363,16.4882,39.81203,True,,coverage,0,7,0.667,0.0,,

@@ -101,6 +101,10 @@ def score_panel(rows: list[dict], panel: dict, check: bool) -> list[dict]:
     scores = []
     for j, row in enumerate(rows):
         distances = np.array([distance(z, y[j]) for z in y])
+        if check:
+            excluded = [r["mark"] for r, d in zip(rows, distances) if d <= 25]
+            if excluded != row["clear25_excluded_numbers"].split():
+                raise ValueError(f"Incorrect 25 km exclusions at {row['id']}")
         for test, fields in TESTS.items():
             train = np.arange(len(rows)) != j if test == "one" else distances > 25
             eligible = train.sum() >= 4
@@ -128,17 +132,12 @@ def score_panel(rows: list[dict], panel: dict, check: bool) -> list[dict]:
     return scores
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--controls", type=Path, default=HERE.parent / "data" / "controls.csv")
-    parser.add_argument("--output", type=Path, help="Write predictions to a new CSV file.")
-    parser.add_argument("--omit-tentative", action="store_true",
-                        help="Omit tentative regional controls and refit the reduced sample.")
-    args = parser.parse_args()
+def inputs(controls: Path, omit_tentative: bool = False) -> tuple[dict, dict]:
+    """Read the regional inventory in plate and mark order."""
     panels = json.loads((HERE / "panels.json").read_text(encoding="utf-8"))
     by_plate = defaultdict(list)
     seen = set()
-    with args.controls.open(encoding="utf-8-sig", newline="") as fp:
+    with controls.open(encoding="utf-8-sig", newline="") as fp:
         for row in csv.DictReader(fp):
             if row["group"] == "Mosaic" and row["role"] == "control":
                 key = int(row["plate"]), int(row["mark"])
@@ -151,17 +150,34 @@ def main() -> None:
                     normalized = float(row[axis + "_per_1000_width"])
                     if not np.isclose(raw, normalized, rtol=0, atol=1e-6):
                         raise ValueError(f"Inconsistent {axis} coordinate at {key}")
-                if args.omit_tentative and row["tentative_note"].lower() == "true":
+                if omit_tentative and row["tentative_note"].lower() == "true":
                     continue
                 by_plate[str(int(row["plate"]))].append(row)
-    if set(by_plate) != set(panels) or len(seen) != 578:
+    if set(by_plate) != set(panels) or len(seen) != 588:
         raise ValueError("Regional paintings differ from the study inventory.")
+    for rows in by_plate.values():
+        rows.sort(key=lambda r: int(r["mark"]))
+    return by_plate, panels
+
+
+def prediction_order(row: dict) -> tuple[str, int, str]:
+    """Use the same row order as the coastal edition downloads."""
+    return row["plate"], int(row["mark"]), row["test"]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--controls", type=Path, default=HERE.parent / "data" / "controls.csv")
+    parser.add_argument("--output", type=Path, help="Write predictions to a new CSV file.")
+    parser.add_argument("--omit-tentative", action="store_true",
+                        help="Omit tentative regional controls and refit the reduced sample.")
+    args = parser.parse_args()
+    by_plate, panels = inputs(args.controls, args.omit_tentative)
     scores = []
     for key, panel in panels.items():
-        rows = sorted(by_plate[key], key=lambda r: int(r["mark"]))
-        scores.extend(score_panel(rows, panel, check=not args.omit_tentative))
-    expected = ([(567, 3.93, 6.55, 23, 29), (543, 7.10, 8.38, 18, 28)] if args.omit_tentative
-                else [(578, 3.87, 6.53, 21, 29), (566, 7.10, 8.34, 18, 29)])
+        scores.extend(score_panel(by_plate[key], panel, check=not args.omit_tentative))
+    expected = ([(577, 3.94, 6.65, 23, 29), (553, 7.09, 8.52, 18, 28)] if args.omit_tentative
+                else [(588, 3.92, 6.61, 21, 29), (576, 7.06, 8.43, 18, 29)])
     for test, target in zip(TESTS, expected):
         subset = [r for r in scores if r["test"] == test]
         smoothed = median(r["smooth_km"] for r in subset)
@@ -174,12 +190,12 @@ def main() -> None:
         print(f"{test:7}  {len(subset)} predictions   smoothed {smoothed:.5f} km   "
               f"uniform {uniform:.5f} km   smoothed wins {wins}/{len(codes)}")
         if (len(subset), round(smoothed, 2), round(uniform, 2), wins, len(codes)) != target:
-            raise ValueError(f"{test} differs from the article.")
+            raise ValueError(f"{test} differs from the reference results.")
     if args.output:
         with args.output.open("x", encoding="utf-8", newline="") as fp:
-            writer = csv.DictWriter(fp, fieldnames=list(scores[0]))
+            writer = csv.DictWriter(fp, fieldnames=list(scores[0]), lineterminator="\n")
             writer.writeheader()
-            writer.writerows(scores)
+            writer.writerows(sorted(scores, key=prediction_order))
 
 
 if __name__ == "__main__":

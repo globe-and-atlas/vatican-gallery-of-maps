@@ -19,6 +19,15 @@ def verify_files(folder: Path) -> list[dict]:
     names = {row["filename"] for row in rows}
     if len(rows) != 41 or len(names) != 41 or not {MOSAIC, INDEX} <= names:
         raise ValueError("Expected 39 painting files, a mosaic and a source index")
+    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as stream:
+        eligible = {r["plate"] for r in csv.DictReader(stream) if r["image_in_release"] == "yes"}
+    if eligible != {f"{i:02d}" for i in range(1, 41) if i != 18}:
+        raise ValueError("Unexpected image permissions")
+    if {r["plate"] for r in rows if r["filename"] not in (MOSAIC, INDEX)} != eligible:
+        raise ValueError("Unexpected painting numbers")
+    manifest = "".join(f"{r['sha256']}  {r['filename']}\n" for r in rows)
+    if manifest != (HERE / "SHA256SUMS").read_text(encoding="utf-8"):
+        raise ValueError("SHA256SUMS disagrees with catalog.csv")
     for row in rows:
         name = row["filename"]
         if Path(name).name != name or not name.endswith(".tif"):
@@ -43,6 +52,8 @@ def verify_pixels(folder: Path, rows: list[dict]) -> None:
             raise ValueError("Mosaic and source index grids differ")
         if index.nodata != 0 or index.count != 1 or mosaic.count != 4:
             raise ValueError("Expected an RGBA mosaic and one index band with zero as NoData")
+        if mosaic.tags().get("controls") != "588":
+            raise ValueError("Expected 588 regional controls")
         ids = index.read()[0]
         rgba = mosaic.read().transpose(1, 2, 0)
     if not np.array_equal(rgba[:, :, 3], (ids != 0) * 255):
@@ -52,6 +63,27 @@ def verify_pixels(folder: Path, rows: list[dict]) -> None:
     if len(sources) != 29 or set(np.unique(ids)) != set(sources) | {0}:
         raise ValueError("Source IDs differ from the 29 regional painting numbers")
     counts = np.bincount(ids.ravel())
+    if counts[1:].sum() != 2_805_628:
+        raise ValueError("Unexpected national coverage")
+
+    controls = 0
+    for row in rows:
+        name = row["filename"]
+        with rasterio.open(folder / name) as layer:
+            affine = tuple(float(row[f"affine_{k}"]) for k in "abcdef")
+            shape = tuple(int(row[k]) for k in ("bands", "height", "width"))
+            if (layer.crs != crs or (layer.count, *layer.shape) != shape
+                    or not np.allclose(layer.transform[:6], affine, atol=1e-8, rtol=0)):
+                raise ValueError(f"{name} disagrees with the catalog grid")
+            tags = layer.tags()
+            if tags.get("edition") != "v1.2.0" or tags.get("plate", "") != row["plate"]:
+                raise ValueError(f"{name} has incorrect edition or plate metadata")
+            if row["group"] == "Mosaic":
+                controls += int(tags["controls"])
+    if controls != 588:
+        raise ValueError("Regional control counts differ from the mosaic")
+
+    coverage = np.zeros_like(ids, dtype=bool)
     for plate, row in sources.items():
         name = row["filename"]
         with rasterio.open(folder / name) as source:
@@ -67,10 +99,14 @@ def verify_pixels(folder: Path, rows: list[dict]) -> None:
         expected = int(row["source_pixels_in_mosaic"])
         if counts[plate] != expected or selected.sum() != expected:
             raise ValueError(f"{name} has an unexpected pixel count or footprint")
-        pixels = np.asarray(image.resize((w, h), Image.Resampling.LANCZOS))[selected]
+        resized = np.asarray(image.resize((w, h), Image.Resampling.LANCZOS))
+        coverage[area] |= resized[:, :, 3] > 127
+        pixels = resized[selected]
         matches = np.array_equal(pixels[:, :3], rgba[area][selected, :3])
         if np.any(pixels[:, 3] <= 127) or not matches:
             raise ValueError(f"{name} disagrees with the visible mosaic pixels")
+    if not np.array_equal(coverage, ids != 0):
+        raise ValueError("The regional cutlines do not cover precisely the indexed cells")
     print(f"Matched {counts[1:].sum():,} visible mosaic pixels to {len(sources)} paintings.")
 
 

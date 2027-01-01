@@ -19,8 +19,8 @@ The [register](data/controls.csv) contains the points used to place the painting
 | `source`, `credit`, `license`, `measurement` | Photograph record, attribution, image terms and measurement context. See [sources](SOURCES.md). |
 | `image_width`, `image_height`, `x_px`, `y_px` | Working image dimensions and coordinates in pixels, from top left, positive right and down. Fractional pixels can reflect resizing or transfer. |
 | `x_per_1000_width`, `y_per_1000_width` | Multiply each pixel coordinate by 1,000 and divide by image width. The vertical axis also uses width. |
-| `inside_cut` | Whether the mark falls inside the display outline. Nineteen controls beyond the cut still participate. Blank for local perspectives. |
-| `metric`, `one_out_km`, `one_uniform_km` | Primary method, miss when the mark is withheld and corresponding uniform miss. The 17 perspective controls use uniform placement in both columns. The other 682 use smoothing as primary. |
+| `inside_cut` | Whether the mark falls inside the display outline. Sixteen controls beyond the cut still participate. Blank for local perspectives. |
+| `metric`, `one_out_km`, `one_uniform_km` | Primary method, miss when the mark is withheld and corresponding uniform miss. The 17 perspective controls use uniform placement in both columns. The other 692 use smoothing as primary. |
 | `clear25_km`, `clear25_uniform_km`, `clear25_excluded_numbers` | Misses after also withholding neighbors within 25 km of the modern target on that painting. The space-separated list includes the tested mark. An exclusion list can exist even if the fit failed. |
 | `check_km` | Distance to the reference under the primary method for a mark in the checks table. |
 
@@ -40,11 +40,12 @@ The [prediction table](results/regional-predictions.csv) gives the number of con
 
 | File | How to interpret it |
 |---|---|
+| [Coastal revision](coastal/README.md) | Ten added controls and 15 local checks kept apart from the original 14 checks. Includes paired fits, the 588 movements and the coverage changes. |
 | [Tentative exclusions](results/tentative-exclusions.csv) | Full and reduced samples. Compare the two matched rows to keep the evaluated marks fixed. |
 | [Sensitivity](results/sensitivity.csv) | Nineteen omission scenarios. The one and clear columns give shared counts, lost cases, paired medians, largest absolute change, affected town and pooled result where applicable. |
 | [Eastern Sardinia](results/eastern-sardinia.csv) | Omit Orosei and Galtellì together as a sensitivity test. The main study retains their working identities. |
 | [Group exclusions](results/group-exclusions.csv) | Within this edition, compare the same remaining towns before and after each specified group is removed. Five supported Ferrara controls allow a one-mark test only. |
-| [Edition comparison](results/edition-comparison.csv) | Previous and corrected scores. The only move is Arcola on plate 22. In these tables one and clear refer to the primary method, uniform and uniformClear to the comparison, and fit to in-sample distance. |
+| [Edition comparison](results/edition-comparison.csv) | Historical comparison of the original 578 regional marks before and after moving Arcola on plate 22. These rows preserve the earlier sample. Use the coastal tables for v1.2.0. In these tables one and clear refer to the primary method, uniform and uniformClear to the comparison, and fit to in-sample distance. |
 | [Ferrara and Liguria](results/ferrara-liguria.csv) | Per-mark changes. The x and y columns are thousandths of working width. Deltas are revised minus earlier. |
 | [Elba](results/elba-5km.csv) | Plate 18 uses a separate 5 km diagnostic called near. Its id is the mark number. It contributes no regional scores. |
 | [Shoreline summary](results/shore-summary.csv) and [paired gaps](results/shore-pairs.csv) | Nearest mainland shore for the same 5,928 locations on plate 22 before and after the correction. Photo positions are working pixels. Nearby stations share information. |

@@ -1,18 +1,39 @@
 # The Vatican Gallery of Maps
 
-**Globe & Atlas · 40 paintings · 699 control points · 14 additional checks**
+**Globe & Atlas · [Coastal edition v1.2.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.2.0) · 40 paintings · 709 control points**
 
-How much of Italy can we recover from the towns painted on the Vatican’s walls? This is the data companion to *What shape was Italy on the walls of the Vatican?* It pairs a mark on a photograph with a proposed modern location, then asks how closely the other marks predict it.
+[Fly from Florence to Etna in 3D](https://zeropagelabs.com/experiments/painted-italy/#tour) · [Explore the flat mosaic](https://globe-and-atlas.github.io/vatican-gallery-of-maps/) · [Download the controls CSV](https://raw.githubusercontent.com/globe-and-atlas/vatican-gallery-of-maps/v1.2.0/data/controls.csv) · [Research and code ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/archive/refs/tags/v1.2.0.zip)
 
-[Original study data · v1.0.0 ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/archive/refs/tags/v1.0.0.zip) · [Download the control CSV](https://raw.githubusercontent.com/globe-and-atlas/vatican-gallery-of-maps/v1.1.0/data/controls.csv) · [Explore the points](data/controls.geojson) · [Read the field guide](DATA.md)
+How well can we place a town on a Renaissance map if we hide its modern location? We matched painted towns to modern coordinates, fitted each painting separately and measured how far each prediction landed from the town.
+
+The Italy mosaic joins **29 regional paintings using 588 control points**. Those painted marks represent **520 distinct places**. [Narni appears four times](https://zeropagelabs.com/experiments/painted-italy/#narni). Find `13-7`, `21-2`, `27-7` and `38-2` in the [register](data/controls.csv) to see how four symbols on different walls share one modern coordinate. The other 121 controls belong to eight separate studies and three perspective views.
 
 ## Download the georeferenced paintings
 
-[Italy mosaic · 10 MB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/italy-mosaic.tif) · [Source index · 116 kB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/italy-source-ids.tif) · [All 41 GeoTIFFs · 107 MB ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.1.0/vatican-gallery-geotiffs-v1.1.0.zip)
+[Italy mosaic · 10.06 MB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.2.0/italy-mosaic.tif) · [Source index · 117 kB](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.2.0/italy-source-ids.tif) · [All 41 GeoTIFFs · 108 MB ZIP](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/download/v1.2.0/vatican-gallery-geotiffs-v1.2.0.zip) · [Individual paintings](geotiffs/README.md) · [Image credits](geotiffs/sources.csv)
 
-[Choose an individual painting](geotiffs/README.md) or [check its credits](geotiffs/sources.csv). The mosaic joins 29 regional paintings. The index identifies the painting behind each visible pixel. Seven separate maps and three perspective details are also available. Elba’s photograph is rights reserved and stays out of the image release.
+The index identifies the painting behind each visible pixel. The archive contains the mosaic, its index and 39 individual images. Elba’s photograph is rights reserved and stays out of the image release. Use the GeoTIFF ZIP for imagery. GitHub’s source ZIP contains the data, viewer, documentation and code.
 
-The GeoTIFFs live in the [v1.1.0 release](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0). GitHub’s automatic source archives contain the measurements, documentation and code. For the images, use the links above.
+## What changed on the coasts
+
+Four new controls bring Friuli down to the Venetian lagoon. Three more on Nearer Calabria and three on Campania bring the total to 709. Changing the crop on Sardinia and Sicily recovered Cagliari, Marsala and Augusta without moving their control points.
+
+[Hide Venice](https://zeropagelabs.com/experiments/painted-italy/#point=16-16&mode=one) to see where the other towns place it. The miss is 2.10 km. [Hide nearby Chioggia as well](https://zeropagelabs.com/experiments/painted-italy/#point=16-16&mode=clear25) and the miss grows to 3.93 km. The [coastal comparisons](coastal/README.md) show where the new controls helped and where inland predictions got worse.
+
+## What the measurements say
+
+The uniform model translates, rotates and scales a painting while preserving its shape. The second model also allows local stretching with a screened thin-plate spline. Both use the same towns in each test and an Italy-centered Lambert conformal conic projection. We measured the final distances on the WGS84 ellipsoid.
+
+| Withheld from the fit | Predictions | Uniform median | Smoothed median | Paintings favoring smoothing |
+|---|---:|---:|---:|---:|
+| One mark | 588 | 6.61 km | 3.92 km | 21 of 29 |
+| The mark and its neighbors within 25 km | 576 | 8.43 km | 7.06 km | 18 of 29 |
+
+Each median pools individual predictions. In twelve neighborhood tests, too few well-spaced controls survived. Excluding the eleven explicitly tentative regional marks gives smoothed medians of 3.94 km and 7.09 km on smaller samples. [Compare the same surviving marks](results/tentative-exclusions.csv).
+
+With every regional control included, stretching [moved the marks](coastal/shifts-coasts.csv) a median of **5.04 km** relative to uniform placement. Of the 588 marks, 117 moved more than 10 km. This describes how much the mosaic changed shape. The prediction tests above measure what we can infer about a hidden town.
+
+A miss combines the painting, camera angle, choice of symbol and modern reference. A harbor can change and a town center can move. The distance alone cannot assign an error to the original mapmaker.
 
 ## Try it with Arcola
 
@@ -25,37 +46,24 @@ Moving that single point reduced Arcola’s own prediction error from 5.30 to 3.
 | File | What it contains |
 |---|---|
 | [Paintings](data/paintings.csv) | One row for each of 40 paintings with source, credit, working dimensions and median errors |
-| [Controls](data/controls.csv) · [GeoJSON](data/controls.geojson) | 699 image and ground pairs, including 31 explicitly tentative identifications |
-| [Checks](data/checks.csv) | 14 marks kept out of the corresponding fits |
-| [One mark withheld](data/errors-one.geojson) | 578 lines from the smoothed prediction to the modern reference |
-| [Neighborhood withheld](data/errors-clear25.geojson) | 566 lines after removing marks within 25 km |
+| [Controls](data/controls.csv) · [GeoJSON](data/controls.geojson) | 709 image and ground pairs, including 31 explicitly tentative identifications |
+| [Checks](data/checks.csv) | 14 original checks kept out of the corresponding fits, separate from the [15 coastal checks](coastal/README.md) |
+| [One mark withheld](data/errors-one.geojson) | 588 lines from the smoothed prediction to the modern reference |
+| [Neighborhood withheld](data/errors-clear25.geojson) | 576 lines after removing marks within 25 km |
 | [Predictions](results/regional-predictions.csv) | Endpoints and misses for both placement methods |
 | [Analysis](analysis/README.md) | A reproducible refit of the 29 regional paintings, including a test omitting tentative controls |
 
 In QGIS, drag in the three GeoJSON files. Select features by `plate` or `id`. Use the line layers one at a time and color by `smooth_km`. The arrows you can add to the line ends will point toward the modern targets. For GIS programs that read delimited text, use longitude as X, latitude as Y and WGS84 (EPSG:4326). The photograph’s pixel coordinates live in a separate coordinate system.
 
-## What the measurements say
-
-The regional mosaic uses 578 painted appearances of 511 distinct modern places. Each painting has its own fit. The additional 104 controls on eight separate studies and 17 controls on three perspective views stay outside these regional numbers.
-
-| Withheld from the fit | Predictions | Uniform median | Smoothed median | Paintings favoring smoothing |
-|---|---:|---:|---:|---:|
-| One mark | 578 | 6.53 km | 3.87 km | 21 of 29 |
-| The mark and its neighbors within 25 km | 566 | 8.34 km | 7.10 km | 18 of 29 |
-
-Each median pools individual predictions. In twelve neighborhood tests, too few well-spaced controls survived. Excluding the eleven explicitly tentative regional marks gives smoothed medians of 3.93 km and 7.10 km on smaller samples. [Compare the same surviving marks](results/tentative-exclusions.csv).
-
-A median miss measures our ability to place a painted feature using the other marks. It combines the painting, camera angle, choice of symbol and modern reference. A harbor can change and a town center can move. The distance alone cannot assign an error to the original mapmaker.
-
 ## Check the study
 
-Run `python3 analysis/verify.py` with the standard library to check the public files. To refit the regional paintings from the control pairs, follow the [replay instructions](analysis/README.md). No source photographs are required. The [field guide](DATA.md) covers the coastline measurements, exclusion tests, coordinate conventions and limitations.
+Run `python3 -B analysis/verify.py` with the standard library to check the public files. To refit the paintings, follow the [replay instructions](analysis/README.md). With the same dependencies, run `python3 -B coastal/verify.py` to repeat the paired coastal tests and calculate movement. No source photographs are required. The [field guide](DATA.md) covers coastline measurements, exclusion tests, coordinate conventions and limitations.
 
 ## Citation and reuse
 
-Globe & Atlas (2026). *The Vatican Gallery of Maps. Georeferenced paintings and regional mosaic*, [version 1.1.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0). Image adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Include the [image credits and reuse notes](geotiffs/README.md#credit-and-reuse).
+Globe & Atlas (2027). *The Vatican Gallery of Maps. Control points, georeferencing tests and Italy mosaic*, [version 1.2.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.2.0). Image adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Include the [image credits and reuse notes](geotiffs/README.md#credit-and-reuse).
 
-Globe & Atlas (2026). *The Vatican Gallery of Maps. Control points and georeferencing tests*, version 1.0.0. [Permanent edition](https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.0.0).
+Earlier editions remain available as [the original 699-point study · v1.0.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.0.0) and [the first GeoTIFF release · v1.1.0](https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0).
 
 This exploratory study used AI assistance for reading, analysis and verification. Corrections are welcome. Please identify the painting, mark and supporting visual evidence.
 

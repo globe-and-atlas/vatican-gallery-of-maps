@@ -8,8 +8,8 @@
   <meta name="description" content="Slide between a mosaic of 29 paintings from the Vatican Gallery of Maps and a modern map of Italy. Select a place to find its source painting.">
   <link rel="icon" href="./globe.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./map.css">
-  <link rel="preload" as="fetch" href="./map.json" crossorigin>
-  <script src="./map.js" defer></script>
+  <link rel="preload" as="fetch" href="./map.json?v=1.2.0" crossorigin>
+  <script src="./map.js?v=1.2.0" defer></script>
 </head>
 <body>
 <header>
@@ -29,7 +29,7 @@
     <button type="button" id="mc-modern" title="Show the whole modern map" aria-label="Show the whole modern map">Modern Italy</button>
   </div>
   <div id="mc-stage" tabindex="0" role="group" aria-label="Italy comparison. Select a point on either side to identify the painting." aria-describedby="mc-help mc-keys">
-    <img id="whole" src="./mosaic.webp" fetchpriority="high" alt="A mosaic of 29 regional paintings of Italy and neighboring islands" width="3300" height="3516" draggable="false">
+    <img id="whole" src="./mosaic.webp?v=1.2.0" fetchpriority="high" alt="A mosaic of 29 regional paintings of Italy and neighboring islands" width="3300" height="3516" draggable="false">
     <canvas id="mc-map" aria-hidden="true" hidden></canvas>
     <canvas id="mc-labels" aria-hidden="true" hidden></canvas>
     <svg id="mc-outline" viewBox="0 0 3300 3516" preserveAspectRatio="none" aria-hidden="true"><path id="mc-edge" fill="none" stroke="#ffda75" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
@@ -72,6 +72,7 @@
     <p id="mc-help">Choose Painted Italy or Modern Italy for a full view. Use + and − to zoom, drag to pan and use the corner icon to reset. A gold outline traces the selected painting’s visible area. A gap means the mosaic has no image there.</p>
     <p>In places where two paintings overlap, the mosaic shows one at a time. The study keeps both sets of measurements. The dots mark modern towns.</p>
     <p>Try <a href="#place=Brescello">Brescello</a>. Two paintings cover the town. The pin falls on Piacenza and Parma, just west of the gold line. Select a point just across the line to see Ferrara.</p>
+    <p>Compare the revised coastal fits at <a href="#place=Venice">Venice</a>, <a href="#place=Terracina">Terracina</a> and <a href="#place=Trebisacce">Trebisacce</a>. On Sardinia and Sicily, wider crops bring <a href="#place=Cagliari">Cagliari</a>, <a href="#place=Augusta">Augusta</a> and <a href="#place=Marsala" data-split="78">Marsala</a> back into view.</p>
     <p id="mc-keys">With the map focused, use the arrow keys to move the pin. Hold Shift for smaller steps. Press Enter to open the source photograph. With the divider focused, use the arrows to change the split.</p>
   </details>
 </section>
@@ -79,12 +80,12 @@
 <dialog id="references" aria-labelledby="credit-title">
   <form method="dialog"><h2 id="credit-title">Map credits</h2><button aria-label="Close credits" autofocus>Close ×</button></form>
   <div class="credit-copy">
-    <p><b>Globe &amp; Atlas</b> · <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.1.0">The Vatican Gallery of Maps, v1.1.0</a>. We cropped, adjusted and georeferenced the photographs below, then combined the regional views on a common grid. The reconstruction uses 578 control points. Locations between them are estimates.</p>
-    <p>The assembled mosaic is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The source index is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retain the underlying credits when sharing the map. See the <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.1.0/geotiffs#credit-and-reuse">reuse notes</a>, including the territorial caution for Ferrara. Plate numbers refer to this study.</p>
+    <p><b>Globe &amp; Atlas</b> · <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/releases/tag/v1.2.0">The Vatican Gallery of Maps, v1.2.0</a>. The full study uses 709 control points across 40 paintings. For this mosaic we matched 588 painted marks to 520 distinct places on a modern map, then combined the 29 regional views on a common grid. Locations between marks are estimates.</p>
+    <p>The assembled mosaic is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The source index is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Retain the underlying credits when sharing the map. See the <a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/tree/v1.2.0/geotiffs#credit-and-reuse">reuse notes</a>, including the territorial caution for Ferrara. Plate numbers refer to this study.</p>
     <h3>Modern Italy</h3>
     <p>Coasts, borders, lakes and rivers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Towns from <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Relief adapted from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles on AWS</a>, accessed 30 December 2026, reprojected and resampled for the comparison. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM and GMTED2010, NOAA ETOPO1</a>.</p>
     <h3>Regional photographs</h3>
-    <p><a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/blob/v1.1.0/geotiffs/sources.csv">Full source register ↗</a></p>
+    <p><a href="https://github.com/globe-and-atlas/vatican-gallery-of-maps/blob/v1.2.0/geotiffs/sources.csv">Full source register ↗</a></p>
     <ul id="photos"></ul>
   </div>
 </dialog>

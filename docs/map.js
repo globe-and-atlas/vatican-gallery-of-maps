@@ -6,7 +6,7 @@
   el('status').hidden=false;
   const dialog=document.getElementById('references');
   document.getElementById('credits').onclick=()=>dialog.showModal();
-  const response=await fetch('./map.json');
+  const response=await fetch('./map.json?v=1.2.0');
   if(!response.ok)throw new Error('Map data unavailable');
   const data=await response.json(), plates=data.plates;
   const num=id=>String(id).padStart(2,'0');
@@ -318,17 +318,19 @@
 
   const places=document.getElementById('places');
   const presets=new Map();
-  for(const button of places.querySelectorAll('[data-town]')){
-    const town=data.towns.find(t=>t[0]===button.dataset.town);
-    if(!town){button.hidden=true;continue}
-    const [name,x,y]=town, z=Number(button.dataset.zoom);
+  for(const trigger of document.querySelectorAll('#places [data-town], #guide a[href^="#place="]')){
+    const place=trigger.dataset.town || new URLSearchParams(trigger.hash.slice(1)).get('place');
+    const town=data.towns.find(t=>t[0]===place);
+    if(!town){trigger.hidden=true;continue}
+    const [name,x,y]=town, z=Number(trigger.dataset.zoom || 6);
     const go=()=>{
-      dividerAt(56);
+      dividerAt(Number(trigger.dataset.split || 56));
       setView(x-W/z/2,y-H/z/2,z);
       inspect(x,y);
     };
     presets.set(name,go);
-    button.onclick=()=>{
+    trigger.onclick=event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       go();
       const figure=stage.closest('figure');
       const box=figure.getBoundingClientRect();

@@ -16,9 +16,9 @@ Globe & Atlas’s image adaptations, including the 29-painting mosaic, use [CC B
 
 ## Modern targets
 
-The following counts apply to the 699 fitted controls. Each row provides its own target link. The additional checks retain separate references.
+The following counts apply to the 709 fitted controls. Each row provides its own target link. The 14 original checks retain separate references. The [coastal records](coastal/README.md) use the same GeoNames snapshot. Resolve a coastal ID by substituting it into the [Venice example](https://www.geonames.org/3164603/).
 
-* [GeoNames](https://www.geonames.org/export/) supplies 682 modern targets under [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/). The name chosen for the painted feature can differ from the modern entry. IDs allow the reader to follow that choice. The coordinates in the study are fixed for reproducibility.
+* [GeoNames](https://www.geonames.org/export/) supplies 692 modern targets under [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/). The name chosen for the painted feature can differ from the modern entry. IDs allow the reader to follow that choice. The coordinates in the study are fixed for reproducibility.
 * [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply the reference features for 16 local targets under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The points summarize selected features. Use the individual way and relation links to inspect the modern outlines.
 * [ISPRA, Assetto costiero 2020](https://sinacloud.isprambiente.it/arcgisadv/rest/services/coste/Assetto_costiero_anno_2020/FeatureServer) supplies the reference for the Darsena Romana target in Civitavecchia and the modern coast comparison, credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The study selected locations and measured gaps to the mainland route. Its connections across openings form part of that comparison.
 
@@ -26,5 +26,5 @@ The following counts apply to the 699 fitted controls. Each row provides its own
 
 * The combined database in this repository is available under the [Open Data Commons Open Database License v1.0](https://opendatacommons.org/licenses/odbl/1-0/). Preserve attribution to © OpenStreetMap contributors and the source notices when sharing the database or an adaptation.
 * [CC BY 4.0](LICENSE) covers Globe & Atlas’s own measurements, notes, analysis results and documentation. Please credit Globe & Atlas, link to the edition and license, and indicate your changes. Original third-party inputs retain their source terms.
-* The original Python software in `analysis/` and `geotiffs/` uses the [MIT License](LICENSE-CODE). The dependencies retain their own licenses.
+* The original Python software in `analysis/`, `coastal/` and `geotiffs/` uses the [MIT License](LICENSE-CODE). The dependencies retain their own licenses.
 * A row’s `license` describes the referenced photograph or reproduction. Consult the source record before reusing the image.
